@@ -1,50 +1,34 @@
 # OmniAuto releases
 
-Landing and test-build download page for OmniAuto. The application source lives
-in a separate private repository.
+Test-build downloads for OmniAuto. The application source lives in a separate
+private repository.
 
-## Website
+## Live site
 
-The page is in `docs/` and is served by GitHub Pages at
-<https://omniauto.siamcreations.app/> (custom domain) and
-<https://pnoch.github.io/omniauto-releases/> (project URL until the custom
-domain is live).
+<https://omniauto.siamcreations.app/> is maintained in
+[`pnoch/omniauto-website`](https://github.com/pnoch/omniauto-website) and served
+by GitHub Pages. This repository hosts the rolling `android-latest` release
+that the site links to.
 
-- **Custom domain:** `docs/CNAME` contains
-  `omniauto.siamcreations.app`. The IONOS zone uses a `CNAME` record for
-  `omniauto` pointing to `pnoch.github.io`; the old MX/SPF, autodiscover and
-  DKIM records at the app subdomain were removed. If a CNAME cannot be used,
-  GitHub Pages' A/AAAA addresses are:
-  - `185.199.108.153`, `185.199.109.153`, `185.199.110.153`,
-    `185.199.111.153`
-  - `2606:50c0:8000::153`, `2606:50c0:8001::153`,
-    `2606:50c0:8002::153`, `2606:50c0:8003::153`
-- **Pages source:** `main` / `docs`, with HTTPS enforced after DNS verifies.
-- **Android download:** the page reads the rolling `android-latest` release in
-  this repository through the GitHub API and links the first `.apk` asset.
-  Publish a new test build by replacing that release's asset (or deleting and
-  recreating the tag). Name the asset
-  `omniauto-<version>-debug-test-<hash>.apk`; the page shows the version and
-  size automatically.
-- **Current build:** `omniauto-0.3-debug-test-3b03c17c.apk`, SHA-256
-  `3b03c17c29611b0724bdc86f29ffc2e424da4f10270e7f18dc15781cf00271a2`.
-  This is a debug-signed test build, not a production release.
+## Android download
 
-## Updating screenshots
+The site reads the rolling `android-latest` release in this repository through
+the GitHub API and links the first `.apk` asset. Publish a new test build by
+uploading the APK to that release, then deleting the old asset from the same
+release. Name it `omniauto-<version>-debug-test-<hash>.apk`; the page shows the
+version and size automatically. Update the SHA-256 line in the website's
+`index.html` after uploading.
 
-Replace `docs/screenshots/android-auto.png` (wide) and
-`docs/screenshots/cluster-cue.png` (phone) with fresh captures. Keep the cluster
-page image at `docs/screenshots/cluster-page.png`.
+- **Current build:** `omniauto-0.3-debug-test-78b9dac1.apk`
+- **SHA-256:** `78b9dac10ff6aad67a04fbf2a0c37308db0f2280fe062c458612162e5702bb0d`
+- Debug-signed test build, not a production release.
 
-## Updating the page
+## Legacy files
 
-Edit `docs/index.html` for copy or the current SHA-256 line, then push to
-`main`. GitHub Pages rebuilds from `docs/`.
+`docs/` and `CNAME` are from the earlier Pages setup and are not served
+anymore. The live page is in `pnoch/omniauto-website`.
 
 ## DNS / HTTPS
 
-After the `omniauto` CNAME is live, GitHub Pages verifies the domain and issues
-the certificate. In the repository's **Settings → Pages**, confirm the custom
-domain is `omniauto.siamcreations.app` and enable **Enforce HTTPS**. The project
-URL remains available until then.
-
+The `omniauto` CNAME in the IONOS zone points to `pnoch.github.io`; HTTPS is
+enforced on `omniauto-website`.
