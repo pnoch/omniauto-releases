@@ -19,8 +19,8 @@ release. Name it `omniauto-<version>-debug-test-<hash>.apk`; the page shows the
 version and size automatically. Update the SHA-256 line in the website's
 `index.html` after uploading.
 
-- **Current build:** `omniauto-0.3-debug-test-fb96e2d9.apk`
-- **SHA-256:** `fb96e2d9304ed18829993d656299e9c0a5ee3b122cc9e4f1c17f70e7b9baae0a`
+- **Current build:** `omniauto-0.3-debug-test-21673322.apk`
+- **SHA-256:** `2167332204767c33b82dda625f51a587a6e97b8bd5e962992941bf876b5e5c48`
 - Debug-signed test build, not a production release.
 
 ## Legacy files
